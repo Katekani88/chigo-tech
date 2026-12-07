@@ -1,0 +1,23 @@
+<%- include('_top') %>
+<h1>Categories</h1>
+<form class="panel" method="post" enctype="multipart/form-data" action="/admin/categories?_csrf=<%= csrf %>" style="margin-bottom:1.2rem">
+  <h2 style="font-size:1.1rem">Add category</h2>
+  <div class="row3"><div class="field"><label for="n">Name</label><input id="n" name="name" required></div>
+  <div class="field"><label for="p">Parent</label><select id="p" name="parent_id"><option value="">— top level —</option><% tops.forEach(t => { %><option value="<%= t.id %>"><%= t.name %></option><% }) %></select></div>
+  <div class="field"><label for="s">Sort order</label><input id="s" name="sort" type="number" value="0"></div></div>
+  <div class="field"><label for="img">Photograph (optional, used on the homepage tiles)</label><input id="img" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/avif"></div>
+  <button class="btn sm">Add</button></form>
+<p class="muted small">Tip: the six homepage department tiles use the categories Technology &amp; Accessories, Stationery &amp; Office, School Essentials, Promotional Gifts, Computer Accessories and Electronics. Upload a photograph for each.</p>
+<div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Photo</th><th>Name</th><th>Parent</th><th>Sort</th><th>Products</th><th></th></tr></thead><tbody>
+<% cats.forEach(c => { %><tr>
+<td><% if (c.image) { %><img class="thumb" src="<%= c.image %>" alt=""><% } %><input form="cf-<%= c.id %>" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Photo for <%= c.name %>" style="min-width:150px"></td>
+<td><input form="cf-<%= c.id %>" name="name" value="<%= c.name %>" aria-label="Name"></td>
+<td><select form="cf-<%= c.id %>" name="parent_id" aria-label="Parent"><option value="">— top level —</option><% tops.filter(t => t.id !== c.id).forEach(t => { %><option value="<%= t.id %>" <%= c.parent_id === t.id ? 'selected' : '' %>><%= t.name %></option><% }) %></select></td>
+<td><input form="cf-<%= c.id %>" name="sort" type="number" value="<%= c.sort %>" style="width:80px"></td><td><%= c.n %></td>
+<td style="white-space:nowrap"><button form="cf-<%= c.id %>" class="btn ghost sm">Save</button> <button form="cd-<%= c.id %>" class="btn danger sm">Delete</button></td></tr><% }) %>
+</tbody></table></div>
+<% cats.forEach(c => { %>
+<form id="cf-<%= c.id %>" method="post" enctype="multipart/form-data" action="/admin/categories/<%= c.id %>?_csrf=<%= csrf %>"></form>
+<form id="cd-<%= c.id %>" method="post" action="/admin/categories/<%= c.id %>/delete" onsubmit="return confirm('Delete this category?')"><input type="hidden" name="_csrf" value="<%= csrf %>"></form>
+<% }) %>
+<%- include('_bottom') %>

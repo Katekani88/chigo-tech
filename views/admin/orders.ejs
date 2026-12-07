@@ -1,0 +1,8 @@
+<%- include('_top') %>
+<h1>Orders</h1>
+<div class="chips" style="margin-bottom:1rem"><a class="btn <%= st ? 'ghost' : '' %> sm" href="/admin/orders">All</a><% STATUSES.forEach(s => { %><a class="btn <%= st === s ? '' : 'ghost' %> sm" href="/admin/orders?status=<%= s %>" style="text-transform:capitalize"><%= s %></a><% }) %></div>
+<div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+<% if (!orders.length) { %><tr><td colspan="6" class="muted">No orders.</td></tr><% } %>
+<% orders.forEach(o => { %><tr><td><a href="/admin/orders/<%= o.id %>"><%= o.ref %></a></td><td><%= o.created_at.slice(0, 16) %></td><td><%= o.name %><div class="muted small"><%= o.email %></div></td><td><%= money(o.total_cents) %></td><td><span class="status <%= o.payment_status %>"><%= o.payment_status %></span></td><td><span class="status <%= o.status %>"><%= o.status %></span></td></tr><% }) %>
+</tbody></table></div>
+<%- include('_bottom') %>

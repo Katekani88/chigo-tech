@@ -1,0 +1,51 @@
+<%- include('partials/head') %>
+<%
+  const v = (k) => (form[k] !== undefined ? form[k] : (user && k === 'name' ? user.name : user && k === 'email' ? user.email : user && k === 'phone' ? user.phone : ''));
+%>
+<main id="main"><div class="wrap">
+  <h1 style="margin-top:1.5rem">Checkout</h1>
+  <% if (errors.length) { %><div class="alert err" role="alert"><b>Please fix the following:</b><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+  <form method="post" action="/checkout" class="cart-layout" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div>
+      <section class="panel" style="margin-bottom:1.2rem">
+        <h2 style="font-size:1.2rem">Contact details</h2>
+        <% if (!user) { %><p class="small muted">Have an account? <a href="/account/login?next=/checkout">Sign in</a> or continue as a guest.</p><% } %>
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required value="<%= v('name') %>"></div>
+        <div class="row2">
+          <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required value="<%= v('email') %>"></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" name="phone" autocomplete="tel" required value="<%= v('phone') %>"></div>
+        </div>
+      </section>
+      <section class="panel" style="margin-bottom:1.2rem">
+        <h2 style="font-size:1.2rem">Delivery address (South Africa)</h2>
+        <div class="field"><label for="address1">Street address</label><input id="address1" name="address1" autocomplete="address-line1" required value="<%= v('address1') %>"></div>
+        <div class="field"><label for="address2">Apartment, complex, building (optional)</label><input id="address2" name="address2" autocomplete="address-line2" value="<%= v('address2') %>"></div>
+        <div class="row2">
+          <div class="field"><label for="suburb">Suburb</label><input id="suburb" name="suburb" required value="<%= v('suburb') %>"></div>
+          <div class="field"><label for="city">City / Town</label><input id="city" name="city" autocomplete="address-level2" required value="<%= v('city') %>"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="province">Province</label><select id="province" name="province" required><option value="">Select…</option><% provinces.forEach(p => { %><option <%= v('province') === p ? 'selected' : '' %>><%= p %></option><% }) %></select></div>
+          <div class="field"><label for="postal_code">Postal code</label><input id="postal_code" name="postal_code" inputmode="numeric" maxlength="4" autocomplete="postal-code" required value="<%= v('postal_code') %>"></div>
+        </div>
+        <div class="field"><label for="notes">Delivery notes (optional)</label><textarea id="notes" name="notes" style="min-height:70px"><%= v('notes') %></textarea></div>
+      </section>
+      <label class="check"><input type="checkbox" name="terms" required <%= form.name ? 'checked' : '' %>> <span>I accept the <a href="/terms" target="_blank">Terms &amp; Conditions</a> and <a href="/returns" target="_blank">Returns policy</a>.</span></label>
+    </div>
+    <aside class="panel" aria-label="Order summary">
+      <h2 style="font-size:1.2rem">Your order</h2>
+      <% cart.items.forEach(i => { %><div style="display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.92rem"><span><%= i.qty %> × <%= i.product.name %><% if (i.variant) { %><br><span class="muted small"><%= i.variant %></span><% } %></span><b><%= money(i.line) %></b></div><% }) %>
+      <div class="sum" style="margin-top:1rem">
+        <div><span>Subtotal</span><span><%= money(cart.subtotal) %></span></div>
+        <% if (cart.discount) { %><div class="disc"><span>Discount (<%= cart.code %>)</span><span>-<%= money(cart.discount) %></span></div><% } %>
+        <div><span>Delivery</span><span><%= cart.shipping ? money(cart.shipping) : 'FREE' %></span></div>
+        <div class="tot"><span>Total (ZAR)</span><span><%= money(cart.total) %></span></div>
+      </div>
+      <button class="btn block glow" style="margin-top:1.2rem">Continue to secure payment</button>
+      <p class="small muted center" style="margin:.8rem 0 0">You will be taken to PayFast to pay by card, instant EFT and more.</p>
+      <p class="small center" style="margin:.5rem 0 0"><a href="/cart">← Edit cart</a></p>
+    </aside>
+  </form>
+</div></main>
+<%- include('partials/foot') %>

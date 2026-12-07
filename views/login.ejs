@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<main id="main"><div class="wrap"><div class="auth panel">
+  <h1 style="font-size:1.8rem">Sign in</h1>
+  <% if (errors.length) { %><div class="alert err" role="alert"><%= errors[0] %></div><% } %>
+  <form method="post" action="/account/login">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= next %>">
+    <div class="field"><label for="email">Email or username</label><input id="email" type="text" name="email" autocomplete="username" required value="<%= form.email || '' %>"></div>
+    <div class="field"><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
+    <button class="btn block">Sign in</button>
+  </form>
+  <p class="small muted center" style="margin:1.2rem 0 0">New to CHIGO TECH? <a href="/account/register">Create an account</a></p>
+</div></div></main>
+<%- include('partials/foot') %>

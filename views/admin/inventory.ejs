@@ -1,0 +1,10 @@
+<%- include('_top') %>
+<h1>Inventory &amp; pricing</h1><p class="muted">Edit stock and prices in bulk, then save once. Leave promo price empty for no sale.</p>
+<form method="post" action="/admin/inventory"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Product</th><th>Stock</th><th>Price (R)</th><th>Promo (R)</th></tr></thead><tbody>
+<% products.forEach(p => { %><tr><td><input type="hidden" name="id" value="<%= p.id %>"><a href="/admin/products/<%= p.id %>"><%= p.name %></a><div class="muted small"><%= p.sku || '' %></div></td>
+<td><input type="number" min="0" name="stock" value="<%= p.stock %>" aria-label="Stock for <%= p.name %>"></td>
+<td><input name="price" inputmode="decimal" value="<%= (p.price_cents / 100).toFixed(2) %>" aria-label="Price for <%= p.name %>"></td>
+<td><input name="sale" inputmode="decimal" value="<%= p.sale_cents ? (p.sale_cents / 100).toFixed(2) : '' %>" aria-label="Promo price for <%= p.name %>"></td></tr><% }) %>
+</tbody></table></div><button class="btn" style="margin-top:1rem">Save all changes</button></form>
+<%- include('_bottom') %>

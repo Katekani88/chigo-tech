@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<main id="main"><div class="wrap"><div class="auth panel">
+  <h1 style="font-size:1.8rem">Create your account</h1>
+  <% if (errors.length) { %><div class="alert err" role="alert"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+  <form method="post" action="/account/register">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required value="<%= form.name || '' %>"></div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required value="<%= form.email || '' %>"></div>
+    <div class="field"><label for="phone">Phone (optional)</label><input id="phone" type="tel" name="phone" autocomplete="tel" value="<%= form.phone || '' %>"></div>
+    <div class="field"><label for="password">Password (min. 8 characters)</label><input id="password" type="password" name="password" autocomplete="new-password" minlength="8" required></div>
+    <button class="btn block">Create account</button>
+  </form>
+  <p class="small muted center" style="margin:1.2rem 0 0">Already registered? <a href="/account/login">Sign in</a></p>
+</div></div></main>
+<%- include('partials/foot') %>

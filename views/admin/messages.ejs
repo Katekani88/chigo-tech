@@ -1,6 +1,0 @@
-<%- include('_top') %>
-<h1>Contact messages</h1>
-<% if (!messages.length) { %><div class="panel muted">No messages yet.</div><% } %>
-<% messages.forEach(m => { %><div class="panel" style="margin-bottom:1rem"><div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><b><%= m.subject || '(no subject)' %></b><span class="muted small"><%= m.created_at %> UTC</span></div>
-<p class="small muted"><%= m.name %> · <a href="mailto:<%= m.email %>"><%= m.email %></a></p><p style="white-space:pre-wrap;margin:0"><%= m.body %></p></div><% }) %>
-<%- include('_bottom') %>

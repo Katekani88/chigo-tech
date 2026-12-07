@@ -1,8 +1,0 @@
-<%- include('partials/head') %>
-<main id="main"><div class="wrap" style="padding-bottom:3rem">
-  <h1 style="margin-top:1.5rem">Your wishlist</h1>
-  <% if (!products.length) { %>
-    <div class="panel empty"><svg aria-hidden="true"><use href="#i-heart"/></svg><h2>Nothing saved yet</h2><p class="muted">Tap the heart on any product to save it here.</p><a class="btn" href="/products">Browse products</a></div>
-  <% } else { %><div class="grid"><% products.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div><% } %>
-</div></main>
-<%- include('partials/foot') %>

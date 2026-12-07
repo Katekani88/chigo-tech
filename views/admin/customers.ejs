@@ -1,7 +1,0 @@
-<%- include('_top') %>
-<h1>Customers</h1>
-<div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Orders</th><th>Spent</th></tr></thead><tbody>
-<% if (!customers.length) { %><tr><td colspan="6" class="muted">No registered customers yet.</td></tr><% } %>
-<% customers.forEach(c => { %><tr><td><%= c.name %></td><td><a href="mailto:<%= c.email %>"><%= c.email %></a></td><td><%= c.phone %></td><td><%= c.created_at.slice(0, 10) %></td><td><%= c.orders %></td><td><%= money(c.spent) %></td></tr><% }) %>
-</tbody></table></div>
-<%- include('_bottom') %>

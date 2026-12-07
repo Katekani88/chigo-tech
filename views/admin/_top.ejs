@@ -1,9 +1,0 @@
-<%- include('../partials/head') %>
-<main id="main"><div class="wrap admin">
-<nav aria-label="Admin">
-  <% [['dashboard','Dashboard','/admin'],['products','Products','/admin/products'],['inventory','Inventory','/admin/inventory'],['categories','Categories','/admin/categories'],['orders','Orders','/admin/orders'],['customers','Customers','/admin/customers'],['discounts','Discount codes','/admin/discounts'],['messages','Messages','/admin/messages'],['feed','Supplier feed','/admin/feed']].forEach(([k,l,u]) => { %>
-    <a href="<%= u %>" class="<%= section === k || (k === 'products' && section === 'product') ? 'on' : '' %>"><%= l %></a>
-  <% }) %>
-  <a href="/">← View store</a>
-</nav>
-<section>

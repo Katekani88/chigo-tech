@@ -1,3 +1,0 @@
-sku,name,category,price,sale_price,stock,brand,description,image,variants,specs,featured
-DEMO-001,"Example USB-C Cable 1m",charging-accessories,89.00,69.00,150,ExampleBrand,"Durable braided USB-C cable.",,Colour:Black|White,"Length:1 m;Connector:USB-C",yes
-DEMO-002,"Example A4 Notebook",notebooks,59.00,,200,ExampleBrand,"Ruled A4 notebook.",,,"Pages:160;Size:A4",no

@@ -1,0 +1,12 @@
+<%- include("../partials/head") %><main id="main"><div class="wrap"><div class="page">
+<h1>Shipping &amp; Delivery</h1>
+<p>We deliver to all nine provinces of South Africa.</p>
+<h2>Delivery fees</h2>
+<ul><li>Standard delivery: <b><%= money(Number(process.env.SHIPPING_FLAT_RANDS || 99) * 100) %></b> per order</li><li><b>Free delivery</b> on orders of <%= money(freeOver * 100) %> or more (after discounts)</li></ul>
+<h2>Delivery times</h2>
+<p>Orders are processed once payment is confirmed. Delivery typically takes 2–5 working days to major centres and 5–8 working days to outlying areas. Branded and custom orders take longer — we'll confirm timing when you order.</p>
+<h2>Tracking and receiving your order</h2>
+<p>We'll contact you with courier details once your order ships. Please make sure someone is available to receive the parcel and that your address, suburb and postal code are correct. Deliveries are made to street addresses.</p>
+<h2>Problems with delivery?</h2>
+<p>Contact us on <a href="/contact">our contact page</a> or WhatsApp and quote your order reference.</p>
+</div></div></main><%- include("../partials/foot") %>

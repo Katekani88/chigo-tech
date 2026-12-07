@@ -1,0 +1,20 @@
+<%- include('_top') %>
+<h1>Dashboard</h1>
+<% if (samples) { %><div class="alert info"><b><%= samples %> sample products</b> are loaded so you can see the store working. Replace them by <a href="/admin/feed">importing your supplier CSV</a> or editing products with your own authorised photos, then delete the samples (SKUs starting <code>SAMPLE-</code>).</div><% } %>
+<div class="stats">
+  <div class="stat"><span>Paid revenue</span><b><%= money(s.revenue) %></b></div>
+  <div class="stat"><span>Paid orders</span><b><%= s.paidOrders %></b></div>
+  <div class="stat"><span>To fulfil</span><b><%= s.toFulfil %></b></div>
+  <div class="stat"><span>Awaiting payment</span><b><%= s.unpaid %></b></div>
+  <div class="stat"><span>Active products</span><b><%= s.products %></b></div>
+  <div class="stat"><span>Customers</span><b><%= s.customers %></b></div>
+</div>
+<div class="row2">
+  <div class="panel"><h2 style="font-size:1.1rem">Recent orders</h2>
+    <% if (!recent.length) { %><p class="muted">No orders yet.</p><% } else { %><div class="tbl-wrap"><table class="tbl"><tbody><% recent.forEach(o => { %><tr><td><a href="/admin/orders/<%= o.id %>"><%= o.ref %></a></td><td><%= o.name %></td><td><%= money(o.total_cents) %></td><td><span class="status <%= o.payment_status %>"><%= o.payment_status %></span></td></tr><% }) %></tbody></table></div><% } %>
+  </div>
+  <div class="panel"><h2 style="font-size:1.1rem">Low stock</h2>
+    <% if (!low.length) { %><p class="muted">All good — nothing running low.</p><% } else { %><table class="tbl"><tbody><% low.forEach(p => { %><tr><td><a href="/admin/products/<%= p.id %>"><%= p.name %></a></td><td><span class="status <%= p.stock ? 'pending' : 'cancelled' %>"><%= p.stock %> left</span></td></tr><% }) %></tbody></table><% } %>
+  </div>
+</div>
+<%- include('_bottom') %>

@@ -1,0 +1,54 @@
+<%- include('partials/head') %>
+<main id="main"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products">Products</a><% if (parent) { %> / <a href="/category/<%= parent.slug %>"><%= parent.name %></a><% } %><% if (cat) { %> / <%= cat.name %><% } %></nav>
+  <div class="toolbar">
+    <div><h1 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem)"><%= title %></h1><div class="muted small"><%= total %> product<%= total === 1 ? '' : 's' %></div></div>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <button class="btn ghost sm filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+      <label class="sr" for="sort">Sort by</label>
+      <select id="sort" style="width:auto">
+        <% [['featured','Featured'],['new','Newest'],['price-asc','Price: low to high'],['price-desc','Price: high to low'],['name','Name A–Z']].forEach(([v,l]) => { %><option value="<%= v %>" <%= sort === v ? 'selected' : '' %>><%= l %></option><% }) %>
+      </select>
+    </div>
+  </div>
+  <div class="shop">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <h3>Departments</h3>
+      <ul>
+        <li><a href="/products" class="<%= !cat ? 'on' : '' %>">All Products</a></li>
+        <% nav.forEach(c => { const open = cat && (cat.id === c.id || cat.parent_id === c.id); %>
+          <li><a href="/category/<%= c.slug %>" class="<%= cat && cat.id === c.id ? 'on' : '' %>"><%= c.name %></a>
+            <% if (open && c.children.length) { %><ul style="padding-left:.9rem"><% c.children.forEach(s => { %><li><a href="/category/<%= s.slug %>" class="<%= cat && cat.id === s.id ? 'on' : '' %>"><%= s.name %></a></li><% }) %></ul><% } %></li>
+        <% }) %>
+      </ul>
+      <form method="get" action="<%= cat ? '/category/' + cat.slug : '/products' %>">
+        <% if (search) { %><input type="hidden" name="q" value="<%= search %>"><% } %>
+        <input type="hidden" name="sort" value="<%= sort %>">
+        <h3>Price (R)</h3>
+        <div class="row2"><div><label class="sr" for="min">Minimum price</label><input id="min" name="min" inputmode="decimal" placeholder="Min" value="<%= query.min || '' %>"></div><div><label class="sr" for="max">Maximum price</label><input id="max" name="max" inputmode="decimal" placeholder="Max" value="<%= query.max || '' %>"></div></div>
+        <% if (brands.length) { %><h3>Brand</h3><select name="brand" aria-label="Brand"><option value="">All brands</option><% brands.forEach(b => { %><option <%= brand === b ? 'selected' : '' %>><%= b %></option><% }) %></select><% } %>
+        <h3>Availability</h3>
+        <label class="check"><input type="checkbox" name="instock" value="1" <%= query.instock ? 'checked' : '' %>> In stock only</label>
+        <label class="check" style="margin-top:.4rem"><input type="checkbox" name="sale" value="1" <%= query.sale ? 'checked' : '' %>> On sale</label>
+        <button class="btn block sm" style="margin-top:1rem">Apply filters</button>
+        <% if (qs) { %><a class="btn ghost block sm" style="margin-top:.5rem" href="<%= cat ? '/category/' + cat.slug : '/products' %>">Clear all</a><% } %>
+      </form>
+    </aside>
+    <section aria-label="Products">
+      <% if (subs.length && !search) { %><div class="chips" style="margin-bottom:1.2rem"><% subs.forEach(s => { %><a class="btn ghost sm" href="/category/<%= s.slug %>"><%= s.name %></a><% }) %></div><% } %>
+      <% if (!products.length) { %>
+        <div class="panel empty"><svg aria-hidden="true"><use href="#i-search"/></svg><h2>No products found</h2><p class="muted">Try removing some filters or searching for something else.</p><a class="btn" href="/products">Browse all products</a></div>
+      <% } else { %>
+        <div class="grid"><% products.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+        <% if (pages > 1) { const base = (cat ? '/category/' + cat.slug : '/products') + '?' + (qs ? qs + '&' : ''); %>
+          <nav class="pager" aria-label="Pagination">
+            <% if (page > 1) { %><a href="<%= base %>page=<%= page - 1 %>" aria-label="Previous page">‹</a><% } %>
+            <% for (let i = 1; i <= pages; i++) { %><% if (i === page) { %><span class="cur" aria-current="page"><%= i %></span><% } else { %><a href="<%= base %>page=<%= i %>"><%= i %></a><% } %><% } %>
+            <% if (page < pages) { %><a href="<%= base %>page=<%= page + 1 %>" aria-label="Next page">›</a><% } %>
+          </nav>
+        <% } %>
+      <% } %>
+    </section>
+  </div>
+</div></main>
+<%- include('partials/foot') %>

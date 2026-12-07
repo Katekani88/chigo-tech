@@ -1,0 +1,27 @@
+<%- include('partials/head') %>
+<main id="main"><div class="wrap" style="padding-bottom:3rem">
+  <div class="ahead" style="margin-top:1.5rem"><h1 style="margin:0">Hi, <%= user.name.split(' ')[0] %></h1>
+    <div style="display:flex;gap:.6rem"><% if (user.is_admin) { %><a class="btn sm" href="/admin">Admin dashboard</a><% } %><a class="btn ghost sm" href="/wishlist">Wishlist</a>
+    <form method="post" action="/account/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost sm">Sign out</button></form></div></div>
+  <% if (saved) { %><div class="alert ok" role="status">Your details were saved.</div><% } %>
+  <% if (errors.length) { %><div class="alert err" role="alert"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+  <div class="cart-layout">
+    <section class="panel"><h2 style="font-size:1.2rem">Your orders</h2>
+      <% if (!orders.length) { %><p class="muted">You haven't placed any orders yet. <a href="/products">Start shopping</a></p>
+      <% } else { %><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+        <% orders.forEach(o => { %><tr><td><a href="/order/<%= o.ref %>?t=<%= o.token %>"><%= o.ref %></a></td><td><%= o.created_at.slice(0, 10) %></td><td><%= money(o.total_cents) %></td><td><span class="status <%= o.payment_status %>"><%= o.payment_status %></span></td><td><span class="status <%= o.status %>"><%= o.status %></span></td></tr><% }) %>
+      </tbody></table></div><% } %>
+    </section>
+    <aside class="panel"><h2 style="font-size:1.2rem">Your details</h2>
+      <form method="post" action="/account/profile">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" value="<%= user.name %>" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" value="<%= user.email %>" disabled></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" value="<%= user.phone %>"></div>
+        <div class="field"><label for="password">New password (optional)</label><input id="password" type="password" name="password" autocomplete="new-password" minlength="8"></div>
+        <button class="btn block">Save changes</button>
+      </form>
+    </aside>
+  </div>
+</div></main>
+<%- include('partials/foot') %>

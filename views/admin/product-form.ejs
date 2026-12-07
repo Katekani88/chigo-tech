@@ -1,0 +1,35 @@
+<%- include('_top') %>
+<div class="ahead"><h1 style="margin:0"><%= p.id ? 'Edit product' : 'Add product' %></h1><% if (p.slug) { %><a class="btn ghost sm" href="/product/<%= p.slug %>" target="_blank">View on store</a><% } %></div>
+<% if (errors.length) { %><div class="alert err" role="alert"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+<form class="panel" method="post" enctype="multipart/form-data" action="/admin/products<%= p.id ? '/' + p.id : '' %>?_csrf=<%= csrf %>">
+  <div class="field"><label for="name">Name</label><input id="name" name="name" required value="<%= p.name || '' %>"></div>
+  <div class="row3">
+    <div class="field"><label for="sku">SKU</label><input id="sku" name="sku" value="<%= p.sku || '' %>"></div>
+    <div class="field"><label for="brand">Brand</label><input id="brand" name="brand" value="<%= p.brand || '' %>"></div>
+    <div class="field"><label for="category_id">Category</label><select id="category_id" name="category_id"><option value="">— none —</option><% cats.forEach(c => { %><option value="<%= c.id %>" <%= p.category_id === c.id ? 'selected' : '' %>><%= c.parent_name ? c.parent_name + ' › ' : '' %><%= c.name %></option><% }) %></select></div>
+  </div>
+  <div class="row3">
+    <div class="field"><label for="price">Price (R)</label><input id="price" name="price" inputmode="decimal" required value="<%= p.price_cents ? (p.price_cents / 100).toFixed(2) : '' %>"></div>
+    <div class="field"><label for="sale_price">Promotional price (R)</label><input id="sale_price" name="sale_price" inputmode="decimal" value="<%= p.sale_cents ? (p.sale_cents / 100).toFixed(2) : '' %>" placeholder="Leave empty for no sale"></div>
+    <div class="field"><label for="stock">Stock quantity</label><input id="stock" name="stock" type="number" min="0" value="<%= p.stock || 0 %>"></div>
+  </div>
+  <div class="field"><label for="description">Description</label><textarea id="description" name="description"><%= p.description || '' %></textarea></div>
+  <div class="row2">
+    <div class="field"><label for="variants">Options (one per line)</label><textarea id="variants" name="variants" placeholder="Colour: Black | Blue | Red&#10;Size: S | M | L"><%= variantsText %></textarea></div>
+    <div class="field"><label for="specs">Specifications (one per line)</label><textarea id="specs" name="specs" placeholder="Material: Aluminium&#10;Weight: 250 g"><%= specsText %></textarea></div>
+  </div>
+  <div class="field"><label for="images">Add photographs (JPG, PNG, WebP or AVIF, max 6 MB each — first image is the main one)</label><input id="images" type="file" name="images" accept="image/jpeg,image/png,image/webp,image/avif" multiple></div>
+  <% if (p.id && (p.image || images.length)) { %>
+    <div class="imgs" style="margin-bottom:1rem"><% [p.image, ...images].filter(Boolean).forEach(i => { %><figure><img src="<%= i %>" alt=""><button class="linkbtn" form="rm-<%= p.id %>" name="img" value="<%= i %>">Remove</button></figure><% }) %></div>
+  <% } %>
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem">
+    <label class="check"><input type="checkbox" name="active" value="1" <%= p.active ? 'checked' : '' %>> Available on the store</label>
+    <label class="check"><input type="checkbox" name="featured" value="1" <%= p.featured ? 'checked' : '' %>> Featured (shown in the hero &amp; first in lists)</label>
+  </div>
+  <button class="btn">Save product</button>
+</form>
+<% if (p.id) { %>
+<form id="rm-<%= p.id %>" method="post" action="/admin/products/<%= p.id %>/image/remove"><input type="hidden" name="_csrf" value="<%= csrf %>"></form>
+<form method="post" action="/admin/products/<%= p.id %>/delete" onsubmit="return confirm('Delete this product permanently? Past orders keep their line items.')" style="margin-top:1rem"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm">Delete product</button></form>
+<% } %>
+<%- include('_bottom') %>

@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="/"><img src="/img/logo-mark.svg" alt="" width="34" height="34"><span>CHIGO <i>TECH</i></span></a>
+        <p class="muted small" style="margin-top:1rem;max-width:30ch">Smarter technology, everyday essentials and innovative accessories — delivered nationwide across South Africa.</p>
+        <div class="social" aria-label="Social media">
+          <a href="https://wa.me/<%= whatsapp %>" aria-label="WhatsApp" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+          <a href="mailto:<%= contact.email %>" aria-label="Email us"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="/products">All Products</a></li>
+        <% nav.slice(0, 5).forEach(c => { %><li><a href="/category/<%= c.slug %>"><%= c.name %></a></li><% }) %>
+      </ul></div>
+      <div><h4>About CHIGO TECH</h4><ul>
+        <li><a href="/about">About Us</a></li><li><a href="/contact">Contact Us</a></li><li><a href="/support">Customer Support</a></li>
+        <li><a href="/account">My Account</a></li><li><a href="/wishlist">Wishlist</a></li>
+      </ul></div>
+      <div><h4>Policies</h4><ul>
+        <li><a href="/shipping">Shipping &amp; Delivery</a></li><li><a href="/returns">Returns &amp; Refunds</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms &amp; Conditions</a></li>
+        <li><a href="https://wa.me/<%= whatsapp %>" rel="noopener" target="_blank">WhatsApp Support</a></li>
+      </ul></div>
+    </div>
+    <div class="legal"><span>© <%= new Date().getFullYear() %> CHIGO TECH. All rights reserved. Prices in South African Rand (ZAR).</span><span>Secure payments by PayFast</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/<%= whatsapp %>?text=<%= encodeURIComponent('Hi CHIGO TECH, I need help with…') %>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <header><h2>Your cart</h2><button class="icon-btn" id="drawer-close" aria-label="Close cart">✕</button></header>
+  <div class="items" id="drawer-items"></div>
+  <footer id="drawer-foot" hidden>
+    <div class="small" id="drawer-ship" style="margin-bottom:.8rem"></div>
+    <div class="sum" style="margin-bottom:1rem"><div><span>Subtotal</span><b id="drawer-sub"></b></div></div>
+    <a class="btn block" href="/checkout">Checkout</a>
+    <a class="btn ghost block" style="margin-top:.5rem" href="/cart">View cart</a>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/js/app.js" defer></script>
+</body>
+</html>
